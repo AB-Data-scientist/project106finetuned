@@ -1,0 +1,185 @@
+ number of unique labels: 31
+labels: ['0', '1', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '2', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '3', '4', '5', '6', '7', '8', '9', '__OTHER__']
+/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_auth.py:94: UserWarning: 
+The secret `HF_TOKEN` does not exist in your Colab secrets.
+To authenticate with the Hugging Face Hub, create a token in your settings tab (https://huggingface.co/settings/tokens), set it as secret in your Google Colab and restart your session.
+You will be able to reuse this secret in all of your notebooks.
+Please note that authentication is recommended but still optional to access public models or datasets.
+  warnings.warn(
+config.json: 100% 505/505 [00:00<00:00, 50.4kB/s]vocab.txt:  299k/? [00:00<00:00, 11.5MB/s]Map: 100% 40805/40805 [00:03<00:00, 14747.21 examples/s]Asking to truncate to max_length but no maximum length is provided and the model has no predefined maximum length. Default to no truncation.
+Map: 100% 4534/4534 [00:00<00:00, 14884.50 examples/s]Map: 100% 11338/11338 [00:00<00:00, 20116.32 examples/s]pytorch_model.bin: 100% 438M/438M [00:03<00:00, 244MB/s]Some weights of BertForSequenceClassification were not initialized from the model checkpoint at avichr/heBERT and are newly initialized: ['bert.pooler.dense.bias', 'bert.pooler.dense.weight', 'classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Frozen 5 layers, and the last 7 layers are trainable.
+Downloading builder script:  4.20k/? [00:00<00:00, 381kB/s]model.safetensors: 100% 438M/438M [00:03<00:00, 214MB/s]Downloading builder script:  6.79k/? [00:00<00:00, 523kB/s]/tmp/ipython-input-3601500961.py:109: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `Trainer.__init__`. Use `processing_class` instead.
+  trainer = Trainer(
+
+    
+      
+      
+      [9570/9570 30:25, Epoch 15/15]
+    
+    
+  
+ 
+      Epoch
+      Training Loss
+      Validation Loss
+      Accuracy
+      F1 Macro
+    
+  
+  
+    
+      1
+      1.808600
+      1.623556
+      0.599912
+      0.112753
+    
+    
+      2
+      1.284300
+      1.171116
+      0.704235
+      0.192237
+    
+    
+      3
+      1.117000
+      0.990444
+      0.732466
+      0.242651
+    
+    
+      4
+      0.992600
+      0.874756
+      0.772386
+      0.326378
+    
+    
+      5
+      0.917600
+      0.795523
+      0.794442
+      0.374312
+    
+    
+      6
+      0.822400
+      0.738033
+      0.807675
+      0.396610
+    
+    
+      7
+      0.776000
+      0.698808
+      0.814733
+      0.416400
+    
+    
+      8
+      0.744700
+      0.669217
+      0.820688
+      0.435304
+    
+    
+      9
+      0.756800
+      0.644867
+      0.827084
+      0.454555
+    
+    
+      10
+      0.707500
+      0.628452
+      0.830834
+      0.466822
+    
+    
+      11
+      0.669800
+      0.614291
+      0.834363
+      0.477405
+    
+    
+      12
+      0.633400
+      0.605880
+      0.835906
+      0.479488
+    
+    
+      13
+      0.699900
+      0.599302
+      0.838553
+      0.484901
+    
+    
+      14
+      0.697200
+      0.595622
+      0.838994
+      0.487002
+    
+    
+      15
+      0.650300
+      0.594357
+      0.838553
+      0.486826
+    
+  
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+
+    
+      
+      
+      [709/709 00:10]
+    
+    Confusion Matrix shape: (29, 29)
+Test metrics: {'eval_loss': 0.59941166639328, 'eval_accuracy': 0.8399188569412595, 'eval_f1_macro': 0.49868567720342805, 'eval_runtime': 12.0118, 'eval_samples_per_second': 943.904, 'eval_steps_per_second': 59.025, 'epoch': 15.0}
+{'eval_loss': 0.59941166639328,
+ 'eval_accuracy': 0.8399188569412595,
+ 'eval_f1_macro': 0.49868567720342805,
+ 'eval_runtime': 12.0118,
+ 'eval_samples_per_second': 943.904,
+ 'eval_steps_per_second': 59.025,
+ 'epoch': 15.0}
+
+  Map: 100% 11338/11338 [00:00<00:00, 19009.78 examples/s]Asking to truncate to max_length but no maximum length is provided and the model has no predefined maximum length. Default to no truncation.
+/tmp/ipython-input-2023278513.py:50: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `Trainer.__init__`. Use `processing_class` instead.
+  trainer = Trainer(
+
+    
+      
+      
+      [355/355 00:06]
+    
+    Test metrics: {'eval_loss': 0.5994104743003845, 'eval_model_preparation_time': 0.0028, 'eval_accuracy': 0.8398306579643676, 'eval_f1_macro': 0.49865513527345695, 'eval_runtime': 6.3331, 'eval_samples_per_second': 1790.272, 'eval_steps_per_second': 56.055}
+{'eval_loss': 0.5994104743003845,
+ 'eval_model_preparation_time': 0.0028,
+ 'eval_accuracy': 0.8398306579643676,
+ 'eval_f1_macro': 0.49865513527345695,
+ 'eval_runtime': 6.3331,
+ 'eval_samples_per_second': 1790.272,
+ 'eval_steps_per_second': 56.055}

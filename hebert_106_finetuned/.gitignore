@@ -1,0 +1,3 @@
+*.safetensors
+venv/
+__pycache__/

@@ -1,0 +1,250 @@
+ number of unique labels: 31
+labels: ['0', '1', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '2', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '3', '4', '5', '6', '7', '8', '9', '__OTHER__']
+Map: 100% 40805/40805 [00:02<00:00, 17753.96 examples/s]Asking to truncate to max_length but no maximum length is provided and the model has no predefined maximum length. Default to no truncation.
+Map: 100% 4534/4534 [00:00<00:00, 15953.99 examples/s]Map: 100% 11338/11338 [00:00<00:00, 21887.91 examples/s]Some weights of BertForSequenceClassification were not initialized from the model checkpoint at avichr/heBERT and are newly initialized: ['bert.pooler.dense.bias', 'bert.pooler.dense.weight', 'classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+/tmp/ipython-input-3412324641.py:106: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `Trainer.__init__`. Use `processing_class` instead.
+  trainer = Trainer(
+
+    
+      
+      
+      [7355/9570 32:46 < 09:52, 3.74 it/s, Epoch 11.53/15]
+    
+    
+  
+ 
+      Epoch
+      Training Loss
+      Validation Loss
+      Accuracy
+      F1 Macro
+    
+  
+  
+    
+      1
+      0.586500
+      0.498685
+      0.866123
+      0.546781
+    
+    
+      2
+      0.392900
+      0.403643
+      0.889281
+      0.605846
+    
+    
+      3
+      0.334400
+      0.367240
+      0.897000
+      0.640933
+    
+    
+      4
+      0.276200
+      0.361849
+      0.902073
+      0.658298
+    
+    
+      5
+      0.230700
+      0.370711
+      0.902735
+      0.667626
+    
+    
+      6
+      0.184900
+      0.364183
+      0.902294
+      0.677724
+    
+    
+      7
+      0.172800
+      0.379384
+      0.901853
+      0.698346
+    
+    
+      8
+      0.157200
+      0.380753
+      0.903397
+      0.714224
+    
+    
+      9
+      0.148100
+      0.386158
+      0.905823
+      0.719255
+    
+    
+      10
+      0.114000
+      0.403443
+      0.900970
+      0.714922
+    
+    
+      11
+      0.095600
+      0.414872
+      0.897442
+      0.714502
+    
+  
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+
+    
+      
+      
+      [7656/9570 34:45 < 08:41, 3.67 it/s, Epoch 12/15]
+    
+    
+  
+ 
+      Epoch
+      Training Loss
+      Validation Loss
+      Accuracy
+      F1 Macro
+    
+  
+  
+    
+      1
+      0.586500
+      0.498685
+      0.866123
+      0.546781
+    
+    
+      2
+      0.392900
+      0.403643
+      0.889281
+      0.605846
+    
+    
+      3
+      0.334400
+      0.367240
+      0.897000
+      0.640933
+    
+    
+      4
+      0.276200
+      0.361849
+      0.902073
+      0.658298
+    
+    
+      5
+      0.230700
+      0.370711
+      0.902735
+      0.667626
+    
+    
+      6
+      0.184900
+      0.364183
+      0.902294
+      0.677724
+    
+    
+      7
+      0.172800
+      0.379384
+      0.901853
+      0.698346
+    
+    
+      8
+      0.157200
+      0.380753
+      0.903397
+      0.714224
+    
+    
+      9
+      0.148100
+      0.386158
+      0.905823
+      0.719255
+    
+    
+      10
+      0.114000
+      0.403443
+      0.900970
+      0.714922
+    
+    
+      11
+      0.095600
+      0.414872
+      0.897442
+      0.714502
+    
+    
+      12
+      0.095700
+      0.417492
+      0.904058
+      0.717067
+    
+  
+Confusion Matrix shape: (29, 29)
+
+    
+      
+      
+      [709/709 00:10]
+    
+    Confusion Matrix shape: (29, 29)
+Test metrics: {'eval_loss': 0.3933836817741394, 'eval_accuracy': 0.9034221203034045, 'eval_f1_macro': 0.6979528071584428, 'eval_runtime': 11.7679, 'eval_samples_per_second': 963.472, 'eval_steps_per_second': 60.249, 'epoch': 12.0}
+{'eval_loss': 0.3933836817741394,
+ 'eval_accuracy': 0.9034221203034045,
+ 'eval_f1_macro': 0.6979528071584428,
+ 'eval_runtime': 11.7679,
+ 'eval_samples_per_second': 963.472,
+ 'eval_steps_per_second': 60.249,
+ 'epoch': 12.0}
+
+
+  Map: 100% 11338/11338 [00:02<00:00, 4993.81 examples/s]Asking to truncate to max_length but no maximum length is provided and the model has no predefined maximum length. Default to no truncation.
+/tmp/ipython-input-2023278513.py:50: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `Trainer.__init__`. Use `processing_class` instead.
+  trainer = Trainer(
+
+    
+      
+      
+      [355/355 00:13]
+    
+    Test metrics: {'eval_loss': 0.3933335542678833, 'eval_model_preparation_time': 0.015, 'eval_accuracy': 0.9034221203034045, 'eval_f1_macro': 0.6979528071584428, 'eval_runtime': 14.0843, 'eval_samples_per_second': 805.009, 'eval_steps_per_second': 25.205}
+{'eval_loss': 0.3933335542678833,
+ 'eval_model_preparation_time': 0.015,
+ 'eval_accuracy': 0.9034221203034045,
+ 'eval_f1_macro': 0.6979528071584428,
+ 'eval_runtime': 14.0843,
+ 'eval_samples_per_second': 805.009,
+ 'eval_steps_per_second': 25.205}

@@ -1,0 +1,246 @@
+ number of unique labels: 31
+labels: ['0', '1', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '2', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '3', '4', '5', '6', '7', '8', '9', '__OTHER__']
+Map: 100% 40805/40805 [00:02<00:00, 12258.45 examples/s]Asking to truncate to max_length but no maximum length is provided and the model has no predefined maximum length. Default to no truncation.
+Map: 100% 4534/4534 [00:00<00:00, 15856.57 examples/s]Map: 100% 11338/11338 [00:00<00:00, 21446.32 examples/s]Some weights of BertForSequenceClassification were not initialized from the model checkpoint at avichr/heBERT and are newly initialized: ['bert.pooler.dense.bias', 'bert.pooler.dense.weight', 'classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+/tmp/ipython-input-3412324641.py:106: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `Trainer.__init__`. Use `processing_class` instead.
+  trainer = Trainer(
+
+    
+      
+      
+      [4595/9570 17:17 < 18:43, 4.43 it/s, Epoch 7.20/15]
+    
+    
+  
+ 
+      Epoch
+      Training Loss
+      Validation Loss
+      Accuracy
+      F1 Macro
+    
+  
+  
+    
+      1
+      0.586500
+      0.498685
+      0.866123
+      0.546781
+    
+    
+      2
+      0.392900
+      0.403643
+      0.889281
+      0.605846
+    
+    
+      3
+      0.334400
+      0.367240
+      0.897000
+      0.640933
+    
+    
+      4
+      0.276200
+      0.361849
+      0.902073
+      0.658298
+    
+    
+      5
+      0.230700
+      0.370711
+      0.902735
+      0.667626
+    
+    
+      6
+      0.184900
+      0.364183
+      0.902294
+      0.677724
+    
+    
+      7
+      0.172800
+      0.379384
+      0.901853
+      0.698346
+    
+  
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+
+    
+      
+      
+      [5743/9570 21:31 < 14:21, 4.44 it/s, Epoch 9/15]
+    
+    
+  
+ 
+      Epoch
+      Training Loss
+      Validation Loss
+      Accuracy
+      F1 Macro
+    
+  
+  
+    
+      1
+      0.586500
+      0.498685
+      0.866123
+      0.546781
+    
+    
+      2
+      0.392900
+      0.403643
+      0.889281
+      0.605846
+    
+    
+      3
+      0.334400
+      0.367240
+      0.897000
+      0.640933
+    
+    
+      4
+      0.276200
+      0.361849
+      0.902073
+      0.658298
+    
+    
+      5
+      0.230700
+      0.370711
+      0.902735
+      0.667626
+    
+    
+      6
+      0.184900
+      0.364183
+      0.902294
+      0.677724
+    
+    
+      7
+      0.172800
+      0.379384
+      0.901853
+      0.698346
+    
+    
+      8
+      0.157200
+      0.380753
+      0.903397
+      0.714224
+    
+    
+      9
+      0.148100
+      0.386158
+      0.905823
+      0.719255
+    
+  
+Confusion Matrix shape: (29, 29)
+Confusion Matrix shape: (29, 29)
+---------------------------------------------------------------------------
+KeyboardInterrupt                         Traceback (most recent call last)
+/tmp/ipython-input-3364925475.py in <cell line: 0>()
+----> 1 train()
+
+7 frames/tmp/ipython-input-3412324641.py in train(model_name, train_xlsx, test_xlsx, output_dir, batch_size, lr, weight_decay, num_epochs, seed)
+    115     )
+    116 
+--> 117     trainer.train()
+    118 
+    119     # Save final model + tokenizer (includes id2label/label2id in config)
+
+/usr/local/lib/python3.12/dist-packages/transformers/trainer.py in train(self, resume_from_checkpoint, trial, ignore_keys_for_eval, **kwargs)
+   2323                 hf_hub_utils.enable_progress_bars()
+   2324         else:
+-> 2325             return inner_training_loop(
+   2326                 args=args,
+   2327                 resume_from_checkpoint=resume_from_checkpoint,
+
+/usr/local/lib/python3.12/dist-packages/transformers/trainer.py in _inner_training_loop(self, batch_size, args, resume_from_checkpoint, trial, ignore_keys_for_eval)
+   2788 
+   2789             self.control = self.callback_handler.on_epoch_end(args, self.state, self.control)
+-> 2790             self._maybe_log_save_evaluate(
+   2791                 tr_loss, grad_norm, model, trial, epoch, ignore_keys_for_eval, start_time, learning_rate=learning_rate
+   2792             )
+
+/usr/local/lib/python3.12/dist-packages/transformers/trainer.py in _maybe_log_save_evaluate(self, tr_loss, grad_norm, model, trial, epoch, ignore_keys_for_eval, start_time, learning_rate)
+   3226 
+   3227         if self.control.should_save:
+-> 3228             self._save_checkpoint(model, trial)
+   3229             self.control = self.callback_handler.on_save(self.args, self.state, self.control)
+   3230 
+
+/usr/local/lib/python3.12/dist-packages/transformers/trainer.py in _save_checkpoint(self, model, trial)
+   3343         if not self.args.save_only_model:
+   3344             # Save optimizer and scheduler
+-> 3345             self._save_optimizer_and_scheduler(output_dir)
+   3346             self._save_scaler(output_dir)
+   3347             # Save RNG state
+
+/usr/local/lib/python3.12/dist-packages/transformers/trainer.py in _save_optimizer_and_scheduler(self, output_dir)
+   3470         elif self.args.should_save:
+   3471             # deepspeed.save_checkpoint above saves model/optim/sched
+-> 3472             torch.save(self.optimizer.state_dict(), os.path.join(output_dir, OPTIMIZER_NAME))
+   3473 
+   3474         # Save SCHEDULER & SCALER
+
+/usr/local/lib/python3.12/dist-packages/torch/serialization.py in save(obj, f, pickle_module, pickle_protocol, _use_new_zipfile_serialization, _disable_byteorder_record)
+    965     if _use_new_zipfile_serialization:
+    966         with _open_zipfile_writer(f) as opened_zipfile:
+--> 967             _save(
+    968                 obj,
+    969                 opened_zipfile,
+
+/usr/local/lib/python3.12/dist-packages/torch/serialization.py in _save(obj, zip_file, pickle_module, pickle_protocol, _disable_byteorder_record)
+   1266                     storage = storage.cpu()
+   1267             # Now that it is on the CPU we can directly copy it into the zip file
+-> 1268             zip_file.write_record(name, storage, num_bytes)
+   1269 
+   1270 
+
+KeyboardInterrupt: 
+
+
+
+ Map: 100% 11338/11338 [00:01<00:00, 7153.07 examples/s]Asking to truncate to max_length but no maximum length is provided and the model has no predefined maximum length. Default to no truncation.
+/tmp/ipython-input-2023278513.py:50: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `Trainer.__init__`. Use `processing_class` instead.
+  trainer = Trainer(
+
+    
+      
+      
+      [355/355 00:14]
+    
+    Test metrics: {'eval_loss': 0.3933335542678833, 'eval_model_preparation_time': 0.0228, 'eval_accuracy': 0.9034221203034045, 'eval_f1_macro': 0.6979528071584428, 'eval_runtime': 14.537, 'eval_samples_per_second': 779.939, 'eval_steps_per_second': 24.42}
+{'eval_loss': 0.3933335542678833,
+ 'eval_model_preparation_time': 0.0228,
+ 'eval_accuracy': 0.9034221203034045,
+ 'eval_f1_macro': 0.6979528071584428,
+ 'eval_runtime': 14.537,
+ 'eval_samples_per_second': 779.939,
+ 'eval_steps_per_second': 24.42}

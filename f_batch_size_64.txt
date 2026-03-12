@@ -1,0 +1,100 @@
+ number of unique labels: 31
+labels: ['0', '1', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '2', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '3', '4', '5', '6', '7', '8', '9', '__OTHER__']
+/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_auth.py:94: UserWarning: 
+The secret `HF_TOKEN` does not exist in your Colab secrets.
+To authenticate with the Hugging Face Hub, create a token in your settings tab (https://huggingface.co/settings/tokens), set it as secret in your Google Colab and restart your session.
+You will be able to reuse this secret in all of your notebooks.
+Please note that authentication is recommended but still optional to access public models or datasets.
+  warnings.warn(
+config.json: 100% 505/505 [00:00<00:00, 13.6kB/s]vocab.txt:  299k/? [00:00<00:00, 8.63MB/s]Map: 100% 40805/40805 [00:07<00:00, 2919.44 examples/s]Asking to truncate to max_length but no maximum length is provided and the model has no predefined maximum length. Default to no truncation.
+Map: 100% 4534/4534 [00:01<00:00, 3850.57 examples/s]Map: 100% 11338/11338 [00:01<00:00, 11310.45 examples/s]pytorch_model.bin:  82% 357M/438M [1:06:22<2:08:51, 10.5kB/s]---------------------------------------------------------------------------
+RuntimeError                              Traceback (most recent call last)
+/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py in _get_resolved_checkpoint_files(pretrained_model_name_or_path, subfolder, variant, gguf_file, from_tf, from_flax, use_safetensors, cache_dir, force_download, proxies, local_files_only, token, user_agent, revision, commit_hash, is_remote_code, transformers_explicit_filename)
+   1065                         filename = _add_variant(WEIGHTS_NAME, variant)
+-> 1066                         resolved_archive_file = cached_file(
+   1067                             pretrained_model_name_or_path, filename, **cached_file_kwargs
+
+13 frames/usr/local/lib/python3.12/dist-packages/transformers/utils/hub.py in cached_file(path_or_repo_id, filename, **kwargs)
+    321     """
+--> 322     file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+    323     file = file[0] if file is not None else file
+
+/usr/local/lib/python3.12/dist-packages/transformers/utils/hub.py in cached_files(path_or_repo_id, filenames, cache_dir, force_download, resume_download, proxies, token, revision, local_files_only, subfolder, repo_type, user_agent, _raise_exceptions_for_gated_repo, _raise_exceptions_for_missing_entries, _raise_exceptions_for_connection_errors, _commit_hash, **deprecated_kwargs)
+    566         elif not isinstance(e, EntryNotFoundError):
+--> 567             raise e
+    568 
+
+/usr/local/lib/python3.12/dist-packages/transformers/utils/hub.py in cached_files(path_or_repo_id, filenames, cache_dir, force_download, resume_download, proxies, token, revision, local_files_only, subfolder, repo_type, user_agent, _raise_exceptions_for_gated_repo, _raise_exceptions_for_missing_entries, _raise_exceptions_for_connection_errors, _commit_hash, **deprecated_kwargs)
+    478             # This is slightly better for only 1 file
+--> 479             hf_hub_download(
+    480                 path_or_repo_id,
+
+/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_validators.py in _inner_fn(*args, **kwargs)
+    113 
+--> 114         return fn(*args, **kwargs)
+    115 
+
+/usr/local/lib/python3.12/dist-packages/huggingface_hub/file_download.py in hf_hub_download(repo_id, filename, subfolder, repo_type, revision, library_name, library_version, cache_dir, local_dir, user_agent, force_download, proxies, etag_timeout, token, local_files_only, headers, endpoint, resume_download, force_filename, local_dir_use_symlinks)
+   1006     else:
+-> 1007         return _hf_hub_download_to_cache_dir(
+   1008             # Destination
+
+/usr/local/lib/python3.12/dist-packages/huggingface_hub/file_download.py in _hf_hub_download_to_cache_dir(cache_dir, repo_id, filename, repo_type, revision, endpoint, etag_timeout, headers, proxies, token, local_files_only, force_download)
+   1167     with WeakFileLock(lock_path):
+-> 1168         _download_to_tmp_and_move(
+   1169             incomplete_path=Path(blob_path + ".incomplete"),
+
+/usr/local/lib/python3.12/dist-packages/huggingface_hub/file_download.py in _download_to_tmp_and_move(incomplete_path, destination_path, url_to_download, proxies, headers, expected_size, filename, force_download, etag, xet_file_data)
+   1719             logger.debug("Xet Storage is enabled for this repo. Downloading file from Xet Storage..")
+-> 1720             xet_get(
+   1721                 incomplete_path=incomplete_path,
+
+/usr/local/lib/python3.12/dist-packages/huggingface_hub/file_download.py in xet_get(incomplete_path, xet_file_data, headers, expected_size, displayed_filename, _tqdm_bar)
+    625 
+--> 626         download_files(
+    627             xet_download_info,
+
+RuntimeError: Data processing error: CAS service error : Reqwest Error: HTTP status client error (401 Unauthorized), domain: https://us.gcp.cdn.hf.co/xorbs/default/9cb2120f54e2a7448e537501724e6f1caab2b10b5868105677300e822719d426
+
+The above exception was the direct cause of the following exception:
+
+OSError                                   Traceback (most recent call last)
+/tmp/ipython-input-3364925475.py in <cell line: 0>()
+----> 1 train()
+
+/tmp/ipython-input-1649284545.py in train(model_name, train_xlsx, test_xlsx, output_dir, batch_size, lr, weight_decay, num_epochs, seed)
+     30     # Model
+     31     num_labels = len(label2id)
+---> 32     model = AutoModelForSequenceClassification.from_pretrained(
+     33         model_name,
+     34         num_labels=num_labels,
+
+/usr/local/lib/python3.12/dist-packages/transformers/models/auto/auto_factory.py in from_pretrained(cls, pretrained_model_name_or_path, *model_args, **kwargs)
+    602             if model_class.config_class == config.sub_configs.get("text_config", None):
+    603                 config = config.get_text_config()
+--> 604             return model_class.from_pretrained(
+    605                 pretrained_model_name_or_path, *model_args, config=config, **hub_kwargs, **kwargs
+    606             )
+
+/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py in _wrapper(*args, **kwargs)
+    275         old_dtype = torch.get_default_dtype()
+    276         try:
+--> 277             return func(*args, **kwargs)
+    278         finally:
+    279             torch.set_default_dtype(old_dtype)
+
+/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py in from_pretrained(cls, pretrained_model_name_or_path, config, cache_dir, ignore_mismatched_sizes, force_download, local_files_only, token, revision, use_safetensors, weights_only, *model_args, **kwargs)
+   4898             )
+   4899 
+-> 4900         checkpoint_files, sharded_metadata = _get_resolved_checkpoint_files(
+   4901             pretrained_model_name_or_path=pretrained_model_name_or_path,
+   4902             subfolder=subfolder,
+
+/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py in _get_resolved_checkpoint_files(pretrained_model_name_or_path, subfolder, variant, gguf_file, from_tf, from_flax, use_safetensors, cache_dir, force_download, proxies, local_files_only, token, user_agent, revision, commit_hash, is_remote_code, transformers_explicit_filename)
+   1158             except Exception as e:
+   1159                 # For any other exception, we throw a generic error.
+-> 1160                 raise OSError(
+   1161                     f"Can't load the model for '{pretrained_model_name_or_path}'. If you were trying to load it"
+   1162                     " from 'https://huggingface.co/models', make sure you don't have a local directory with the"
+
+OSError: Can't load the model for 'avichr/heBERT'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'avichr/heBERT' is the correct path to a directory containing a file named pytorch_model.bin, tf_model.h5, model.ckpt or flax_model.msgpack.
